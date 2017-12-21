@@ -288,17 +288,17 @@
   <tr>
     <td align=center>0</td>
     <td align=center>0</td>
-    <td align=left colspan="14">Exposition</td>
+    <td align=left colspan="14">Exposition Integer Part (IEXP)</td>
   </tr>
   <tr>
     <td align=center>0</td>
     <td align=center>0</td>
-    <td align=left colspan="14">Gain</td>
+    <td align=left colspan="14">Exposition Fractional Part (FEXP)</td>
   </tr>
   <tr>
     <td align=center>0</td>
     <td align=center>0</td>
-    <td align=left colspan="14">RESERVED</td>
+    <td align=left colspan="14">PGA Code (PGA_CODE)</td>
   </tr>
 </table>
 
@@ -331,21 +331,21 @@
   <tr>
     <td align=center>0</td>
     <td align=center>0</td>
-    <td align=left colspan="14">Pulse Count</td>
+    <td align=left colspan="14">Laser Pulses Count (NPULSES)</td>
   </tr>
   <tr>
     <td align=center>0</td>
     <td align=center>0</td>
-    <td align=left colspan="14">Pulse Delay</td>
+    <td align=left colspan="14">Charge Reset Delay (PINCH)</td>
   </tr>
   <tr>
     <td align=center>0</td>
     <td align=center>0</td>
-    <td align=left colspan="14">Response Intergation Time</td>
+    <td align=left colspan="14">Response Intergation Time (DEPTH)</td>
   </tr>
   <tr>
     <td align=center>0</td>
     <td align=center>0</td>
-    <td align=left colspan="14">RESERVED</td>
+    <td align=left colspan="14">Charge Reset Delay Trim (TRIM)</td>
   </tr>
 </table>
