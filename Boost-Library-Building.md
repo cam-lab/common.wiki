@@ -8,8 +8,6 @@
 
 ## Windows
 
-Boost installing and configuration at Windows platform
-
 1. Load boost current release from http://www.boost.org/users/download/. It's better to download 7z archive - less size and more fast unpacking (compare to zip).
 2. Unpack archive to tmp directory. Default name as archive name, i.e:
 	archive: boost_1_66_0.7z
@@ -22,10 +20,10 @@ Boost installing and configuration at Windows platform
 
 using python 
 ```
-    : 3.5
-    : d:\\cad\\PYTHON~1.5\\python
-    : d:\\cad\\PYTHON~1.5\\include
-    : d:\\cad\\PYTHON~1.5\\libs
+    : 3.6
+    : d:\\cad\\anaconda\\python
+    : d:\\cad\\anaconda\\include
+    : d:\\cad\\anaconda\\libs
     ;
 ```	
 5. Run b2.exe from root dir with the following parameters (some parameters are optional - see comments below):			
@@ -33,6 +31,10 @@ using python
 ```
    install                        - install boost
    --prefix="d:/cad/boost/1_66_0" - deployment root dir
+   --layout=system                - linux-style lib naming and	dir structure:
+				    	d:/cad/boost/1_66_0/include
+				    	d:/cad/boost/1_66_0/lib
+     				    by default (Windows) used --layout=versioned (see b2.exe --help for details)        				                       
    address-model=64               - 64 bit             (! with --layout=system you MUST use ONLY ONE variant 32/64 - when multiply variants - there are build-script errors)
    variant=release                - only release       (! with --layout=system you MUST use ONLY ONE variant release/debug - when multiply variants - there are build-script errors)
    link=static,shared             - static and dll libs
@@ -42,18 +44,9 @@ using python
 
    (optional) you can also add option 'toolset=msvc-14.0' 
 ```
-5a. (alternative variant) - the same as (5) but add option
+
+You MUST change 'scons' file used for build sources with Boost:
 ```
-   --layout=system                - linux-style lib naming and	dir structure:
-				    	d:/cad/boost/1_66_0/include
-				    	d:/cad/boost/1_66_0/lib
-     				    by default (Windows) used --layout=versioned (see b2.exe --help for details)        				                       
-```     
-     (!) in the case of usibg (5a) instead (5) you MUST change 'scons' file used for build sources with Boost
-	 
-	var 1:
-		You MUST add DEFINE 'BOOST_AUTO_LINK_NOMANGLE' and don't worry about used Boost libs (they will be autolinked but with proper names)
-        or
-      
-        var 2:  
-		You MUST add DEFINE 'BOOST_ALL_NO_LIB' and MUST add proper lib names ('boost_numpy3', 'boost_python3') to LIB var
+    add DEFINE 'BOOST_ALL_NO_LIB'
+    add proper lib names ('boost_numpy3', 'boost_python3') to LIB var
+```
