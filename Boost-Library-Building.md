@@ -1,10 +1,18 @@
 ## Linux
 
+1. Load boost current release from http://www.boost.org/users/download/ - tarball file.
+2. Unpack archive to tmp directory. Default name as archive name, i.e:
+	archive: boost_1_66_0.tar.gz
+	dir:     /opt/dist/boost/boost_1_66_0       
+
+3. Run the following commands (specify prefix to desired location):
 ```
 ./bootstrap.sh --prefix=/opt/cad/boost/1_65_1 --with-python=/usr/bin/python3 
 ./b2
 ./b2 install
 ```
+
+4. Add boost library path to shared library search paths by adding the path to /etc/ld.so.conf and launc ldconfig.
 
 ## Windows
 
