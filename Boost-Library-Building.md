@@ -23,7 +23,7 @@
 3. Run bootstrap.bat at root dir, i.e:
 	e:\distrib\boost\boost_1_66_0\bootstrap.bat
 
-4. The recommended way is: create file user-config.jam in %HOME% directory (i.e. d:\home)
+4. The recommended way is: create file **user-config.jam** in %HOME% directory (i.e. d:\home)
    Fill this file info about Python which you want to use, file contents example:
 
 ***
