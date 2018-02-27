@@ -50,3 +50,4 @@ You MUST change 'scons' file used for build sources with Boost:
     add DEFINE 'BOOST_ALL_NO_LIB'
     add proper lib names ('boost_numpy3', 'boost_python3') to LIB var
 ```
+6. Add to PATH %BOOST_PATH%\lib
