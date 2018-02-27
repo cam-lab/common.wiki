@@ -27,7 +27,7 @@ using python
     ;
 ```	
 5. Run b2.exe from root dir with the following parameters (some parameters are optional - see comments below):			
-	b2.exe install --prefix="d:/cad/boost/1_66_0" address-model=64 variant=release link=static,shared -j6 > build.log 2>&1
+	b2.exe install --prefix="d:/cad/boost/1_66_0" --layout=system address-model=64 variant=release link=static,shared -j6 > build.log 2>&1
 ```
    install                        - install boost
    --prefix="d:/cad/boost/1_66_0" - deployment root dir
