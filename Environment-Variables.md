@@ -15,9 +15,10 @@ export PYTHON_LIBRARY="python${PYTHON_VERSION}m"
 ### Windows
 
 ```
+set VER=36
 setx BOOST_PATH D:\cad\boost\1_66_0
-setx PYTHON_VERSION 36
+setx PYTHON_VERSION %VER%
 setx PYTHON_INCLUDE D:\CAD\anaconda\include
 setx PYTHON_LIBPATH D:\CAD\anaconda\libs
-setx PYTHON_LIBRARY python$%PYTHON_VERSION%
+setx PYTHON_LIBRARY python%VER%
 ```
