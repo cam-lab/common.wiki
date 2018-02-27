@@ -15,20 +15,28 @@
 3. Run bootstrap.bat at root dir, i.e:
 	e:\distrib\boost\boost_1_66_0\bootstrap.bat
 
-4. (optional) Create file user-config.jam in %HOME% directory (i.e. d:\home)
-   Fill this file info about Python which you want to use, i.e.
+4. The recommended way is: create file user-config.jam in %HOME% directory (i.e. d:\home)
+   Fill this file info about Python which you want to use, file contents example:
 
-using python 
+***
 ```
+using python 
     : 3.6
     : d:\\cad\\anaconda\\python
     : d:\\cad\\anaconda\\include
     : d:\\cad\\anaconda\\libs
     ;
 ```	
-5. Run b2.exe from root dir with the following parameters (some parameters are optional - see comments below):			
-	b2.exe install --prefix="d:/cad/boost/1_66_0" --layout=system address-model=64 variant=release link=static,shared -j6 > build.log 2>&1
+***
+Otherwise you must sure:
+
+* there is only one python3 distribution installed on your PC;
+* python.exe is in search path enviroinment variable.
+
+5. Run b2.exe from root dir with the following parameters (see comments below):			
 ```
+b2.exe install --prefix="d:/cad/boost/1_66_0" --layout=system address-model=64 variant=release link=static,shared -j6 > build.log 2>&1
+
    install                        - install boost
    --prefix="d:/cad/boost/1_66_0" - deployment root dir
    --layout=system                - linux-style lib naming and	dir structure:
@@ -44,10 +52,6 @@ using python
 
    (optional) you can also add option 'toolset=msvc-14.0' 
 ```
+This command make directore structure and library file names same as in Linux variant (due to --layout=system).
 
-You MUST change 'scons' file used for build sources with Boost:
-```
-    add DEFINE 'BOOST_ALL_NO_LIB'
-    add proper lib names ('boost_numpy3', 'boost_python3') to LIB var
-```
 6. Add to PATH %BOOST_PATH%\lib
